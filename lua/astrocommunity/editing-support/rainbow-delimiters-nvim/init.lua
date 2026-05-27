@@ -22,6 +22,22 @@ return {
                 end,
                 desc = "Toggle rainbow delimeters (buffer)",
               },
+              ["<Leader>uR"] = {
+                function()
+                  local rd = require "rainbow-delimiters"
+                  local current_buf = vim.api.nvim_get_current_buf()
+                  local was_enabled = rd.is_enabled(current_buf)
+                  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                    if vim.api.nvim_buf_is_loaded(buf) and rd.is_enabled(buf) == was_enabled then
+                      rd.toggle(buf)
+                    end
+                  end
+                  require("astrocore").notify(
+                    string.format("Global rainbow delimeters %s", not was_enabled and "on" or "off")
+                  )
+                end,
+                desc = "Toggle rainbow delimeters (global)",
+              },
             },
           },
         },
